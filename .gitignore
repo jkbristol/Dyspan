@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npz
+*.h5
+*.hdf5
+cache*/
+results/
+logs/
+belfast_code/
+venv/
