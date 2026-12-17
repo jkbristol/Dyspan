@@ -42,19 +42,25 @@ def quant(x):
     return np.where(np.isnan(x), MISSING_CODE, q).astype(np.uint8)
 
 
-def regrid(block, fbins, f1, target_mhz):
-    """Merge fine bins onto a common grid starting at f1 with spacing target_mhz (max-hold)."""
+def regrid(block, fbins, f1, target_mhz, mode="max"):
+    """Merge fine bins onto a common grid starting at f1 with spacing target_mhz.
+    mode "max": max-hold of the fine bins (original behaviour).
+    mode "mean": linear (mW) mean of the fine bins, i.e. the power a wider bin would see; a
+    narrowband signal then loses the ~3 dB SNR advantage of the finer bins (61 -> 122 kHz)."""
     g = np.floor((fbins - f1) / target_mhz + 1e-9).astype(int)
     ng = g.max() + 1
     out = np.full((block.shape[0], ng), np.nan, dtype=np.float32)   # no data -> missing, not a value
     for k in range(ng):
         m = g == k
         if m.any():
-            out[:, k] = block[:, m].max(axis=1)
+            if mode == "mean":
+                out[:, k] = 10.0 * np.log10(np.mean(10.0 ** (block[:, m].astype(np.float64) / 10.0), axis=1))
+            else:
+                out[:, k] = block[:, m].max(axis=1)
     return out, f1 + target_mhz * (np.arange(ng) + 0.5)
 
 
-def extract(fn, bands, target_khz=None):
+def extract(fn, bands, target_khz=None, regrid_mode="max"):
     out = {}
     with h5py.File(fn, "r") as f:
         c = f["columns"]
@@ -82,11 +88,11 @@ def extract(fn, bands, target_khz=None):
             block = vals[r0:r1, lo:hi][sel]
             fb = s0 + step * np.arange(lo, hi)
             if target_khz:
-                block, fb = regrid(block, fb, f1, target_khz / 1e3)
+                block, fb = regrid(block, fb, f1, target_khz / 1e3, regrid_mode)
             out[name] = dict(q=quant(block), f=fb)
         meta = dict(node=str(f.attrs.get("node_name", "")), date=str(f.attrs.get("date", "")),
                     bin_khz=float(target_khz) if target_khz else step * 1e3, native_bin_khz=step * 1e3, sweeps_used=len(rows), sweeps_total=len(n),
-                    n_configs=len(keys))
+                    n_configs=len(keys), regrid_mode=regrid_mode if target_khz else "none")
     return t[rows], out, meta
 
 
@@ -99,6 +105,8 @@ def main():
     ap.add_argument("--target_khz", type=float, default=None,
                     help="merge bins onto a common grid (e.g. 122.07) so nodes/days match; "
                          "days coarser than this are skipped")
+    ap.add_argument("--regrid-mode", choices=["max", "mean"], default="max",
+                    help="how fine bins are merged onto the --target_khz grid (default max-hold, as before)")
     ap.add_argument("--out", default="cache_taxi")
     a = ap.parse_args()
     bands = {k: BANDS[k] for k in a.bands}
@@ -115,7 +123,7 @@ def main():
             else:
                 t0 = time.time()
                 try:
-                    t, res, m = extract(fn, bands, a.target_khz)
+                    t, res, m = extract(fn, bands, a.target_khz, a.regrid_mode)
                     payload = {"t": t.values.astype("datetime64[ms]"), **m}
                     for b, v in res.items():
                         payload[f"{b}__q"] = v["q"]; payload[f"{b}__f"] = v["f"]

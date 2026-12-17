@@ -17,6 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from analyse_band import load, noise_itu80_sweep, Q_STEP, Q_OFFSET, MISSING_CODE, SHORT
+from rebin import rebin_parts
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cache", nargs="+", required=True)
@@ -26,6 +27,8 @@ ap.add_argument("--windows", default="05-08,17-20", help="launch windows, UTC ho
 ap.add_argument("--margin", type=float, default=5.0)
 ap.add_argument("--focus", type=float, default=122.48, help="MHz; reported for bands that contain it")
 ap.add_argument("--out", default="results/fiesta")
+ap.add_argument("--rebin-khz", type=float, default=None, help="re-bin finer sweeps onto this spacing (e.g. 122.07) before the analysis")
+ap.add_argument("--spacing-khz", type=float, default=None, help="keep only parts with this bin spacing (default: the most common spacing)")
 ap.add_argument("--exclude-days", nargs="*", default=[], help="YYYY-MM-DD days dropped from both groups (e.g. the real Fiesta days when testing another weekend)")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -40,8 +43,16 @@ for c in a.cache:
 
 tl_rows, sum_rows = [], []
 for (node, b), parts in sorted(data.items()):
+    if a.rebin_khz:
+        parts = rebin_parts(parts, a.rebin_khz)
     bk = pd.Series([p[3] for p in parts]).round(1)
-    keep = [p for p, k in zip(parts, bk) if k == bk.mode()[0]]
+    if a.spacing_khz:
+        keep = [p for p, k in zip(parts, bk) if abs(k - a.spacing_khz) <= 0.25 * a.spacing_khz]
+    else:
+        keep = [p for p, k in zip(parts, bk) if k == bk.mode()[0]]
+    if not keep:
+        print(f"[skip] {node} {b}: no parts with the requested spacing", flush=True); continue
+    print(f"[spacing] {node} {b}: kept {sorted(set(round(p[3], 2) for p in keep))} kHz, dropped {sorted(set(round(p[3], 2) for p in parts) - set(round(p[3], 2) for p in keep))} kHz", flush=True)
     keys = sorted({int(round(f * 1000)) for p in keep for f in p[2]})
     col = {k: i for i, k in enumerate(keys)}; freqs = np.array(keys) / 1000
     fi = int(np.argmin(np.abs(freqs - a.focus))) if freqs[0] <= a.focus <= freqs[-1] else None
@@ -49,7 +60,8 @@ for (node, b), parts in sorted(data.items()):
     for p in keep:
         M = np.full((p[1].shape[0], len(keys)), np.nan, dtype=np.float32)
         idx = [col[int(round(f * 1000))] for f in p[2]]
-        q = p[1]; M[:, idx] = np.where(q == MISSING_CODE, np.nan, q.astype(np.float32) * Q_STEP + Q_OFFSET)
+        q = p[1]
+        M[:, idx] = q if q.dtype.kind == "f" else np.where(q == MISSING_CODE, np.nan, q.astype(np.float32) * Q_STEP + Q_OFFSET)
         t = pd.DatetimeIndex(p[0]); t = t.tz_convert("UTC") if t.tz is not None else t.tz_localize("UTC")
         N = noise_itu80_sweep(M)
         valid = ~np.isnan(M); occ = (M > N + a.margin) & valid
