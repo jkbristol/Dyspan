@@ -1,0 +1,9 @@
+node,band,orig_before,orig_after,mean122_before,mean122_after,orig_jump,mean122_jump
+Belfast CSB,uhf_pmr,7.884,9.299,7.370,9.287,1.414,1.917
+Belfast CSB,vhf_high_base,5.583,4.047,5.277,4.045,-1.535,-1.231
+Bristol BDFI,uhf_pmr,4.279,4.629,3.848,4.620,0.350,0.772
+Bristol BDFI,vhf_high_base,0.138,0.081,0.131,0.081,-0.058,-0.051
+Bristol HH Wills,uhf_pmr,12.868,15.253,12.130,15.233,2.386,3.103
+Bristol HH Wills,vhf_high_base,1.937,1.553,1.857,1.549,-0.384,-0.309
+Bristol M Shed,uhf_pmr,9.142,10.187,8.325,10.187,1.045,1.862
+Bristol M Shed,vhf_high_base,22.108,35.928,21.964,35.928,13.820,13.965

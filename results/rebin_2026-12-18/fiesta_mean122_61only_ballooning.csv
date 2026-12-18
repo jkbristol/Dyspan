@@ -1,0 +1,5 @@
+node,band,period,event_days,normal_days,event_sweeps,normal_sweeps,fbo_event_pct,fbo_normal_pct,focus_mhz,focus_event_pct,focus_normal_pct
+Belfast CSB,airband,launch windows,3,7,42811,99977,1.667,1.625,122.456,0.0,0.0
+Belfast CSB,airband,rest of day,3,8,111141,316926,1.595,1.525,122.456,0.0,0.0
+Bristol M Shed,airband,launch windows,3,5,42942,44815,2.300,2.613,122.456,1.448,0.009
+Bristol M Shed,airband,rest of day,3,6,111154,129684,1.754,1.546,122.456,0.022,0.046
