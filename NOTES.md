@@ -48,3 +48,12 @@ Bristol: M Shed, BDFI, HH Wills. Belfast: Computer Science Building (Ashby).
 - Missing node details: second antenna model, RFeye model, mounting height.
 - Submission: EDAS closed 7 Dec; late-upload request to j.le@comsoc.org (8 Dec).
 - Not in repo: the fig-numbers script used for Figs 3-4 (not in the local copy).
+
+## Journal version: to do (from reviews, 18 Dec 2026)
+- Full 61 -> 122 kHz re-binning (linear mean) of Fiesta and Business Radio data (`scripts/run_rebin.sh fiesta`, running on server); compare with the same-spacing baseline in the paper (1.479 % vs 0.011 %).
+- Confidence intervals / block-bootstrap uncertainty, matched weekday/weekend comparisons, coverage for every event and baseline window.
+- Mela: one noise-reference method for the whole paper (per band vs Aditya's 100 MHz intervals); compare with all other Sundays (our 5 dB run: 2100 UL 13.0 % vs 5.4 %); define Before/After windows; coverage of 23 Aug baseline; remove flat WLAN 6 ch29 trace.
+- Path-loss filter for licence matching (WTR location, antenna height, power vs node detection threshold).
+- Receiver details: noise figure, cable loss, attenuation values; justify 3 MHz running median.
+- Restore figures cut for the 8-page limit (CDF of received power, licence bars, Fiesta band bars, taxi bars, Wi-Fi by day, Mela Sunday map/bars), BDFI spectrogram (19-20 Aug noise-floor rise).
+- Code/data availability statement; sensitivity of the 1 % active-bin rule; one-node-per-city licence comparison.
