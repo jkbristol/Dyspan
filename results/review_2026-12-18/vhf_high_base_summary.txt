@@ -1,0 +1,7 @@
+results/vhf_ours/band_summary_itu80_sweep_thr5dB_daily.csv (server, 18 Dec 2026), band vhf_high_base:
+node             band           fbo_pct  fbo_weekday_9_17_pct  fbo_FriSat_night_22_03_pct  busy_hour_local  busy_hour_fbo_pct
+Belfast CSB      vhf_high_base    4.819                 7.381                       4.487               11              6.811
+Bristol BDFI     vhf_high_base    0.110                 0.199                       0.052               16              0.229
+Bristol HH Wills vhf_high_base    2.125                 3.618                       1.230               10              3.762
+Bristol M Shed   vhf_high_base   33.446                33.269                      33.471                3             36.152
+Note: "FriSat_night" in the code = 22:00-03:00 on Fri, Sat and Sun (day_of_week >= 4); busy hour = over all days.

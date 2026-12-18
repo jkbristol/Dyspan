@@ -1,0 +1,735 @@
+jkaur@SpectrumPostProcessingServer:~$ head -60 ~/dyspan_itu/results/spectrogram_bdfi.txt
+Bristol-Bristol-Digital-Futures-Institute  airband  121.5-123.5 MHz  03:00-07:00 UK  margin 5.0 dB
+       day    f_mhz  fco_pct  n_runs  median_run_s  max_run_s first_busy last_busy  median_dbm  median_above_noise_db  sweeps  median_sweep_interval_s
+2026-08-11 121.9673     0.53      15           1.0        5.1   05:01:53  06:50:48       -94.0                    5.6    4724                     1.01
+2026-08-15 123.4321     0.53      64           1.0        1.0   03:12:33  06:55:18       -92.0                    5.1   12175                     1.01
+2026-08-19 121.8452     1.13     131           1.0        2.0   03:43:48  05:18:19       -92.8                    5.2   12259                     1.01
+2026-08-19 121.9673     2.39     257           1.0        5.1   03:13:08  06:43:58       -92.5                    5.2   12259                     1.01
+2026-08-19 122.0893     5.39     507           1.0        5.1   03:09:47  05:52:23       -92.5                    5.3   12259                     1.01
+2026-08-19 122.2114     8.79     724           1.0        7.1   03:09:47  06:17:46       -92.5                    5.4   12259                     1.01
+2026-08-19 122.3335    13.34     932           1.0        9.1   03:09:00  06:56:14       -92.5                    5.5   12259                     1.01
+2026-08-19 122.4556    20.25    1144           1.0       20.2   03:01:43  06:56:14       -92.5                    5.5   12259                     1.01
+2026-08-19 122.5776    29.20    1505           1.0       27.3   03:02:35  06:59:37       -92.0                    5.6   12259                     1.01
+2026-08-19 122.6997    40.75    1881           1.0       62.7   03:01:48  06:59:39       -92.0                    5.7   12259                     1.01
+2026-08-19 122.8218    53.48    2183           1.0      120.3   03:00:27  06:59:56       -92.0                    5.8   12259                     1.01
+2026-08-19 122.9438    64.39    2150           2.0      142.6   03:00:27  06:59:56       -92.0                    5.9   12259                     1.01
+2026-08-19 123.0659    74.62    1848           2.0      136.5   03:00:00  06:59:56       -91.5                    6.1   12259                     1.01
+2026-08-19 123.1880    81.63    1536           3.0      142.6   03:00:00  06:59:59       -91.5                    6.2   12259                     1.01
+2026-08-19 123.3100    85.92    1273           4.0      213.3   03:00:00  06:59:59       -91.5                    6.4   12259                     1.01
+2026-08-19 123.4321    89.20    1033           5.1      318.5   03:00:01  06:59:59       -91.0                    6.5   12259                     1.01
+2026-08-20 121.8452     0.73      86           1.0        2.0   03:10:32  06:32:31       -92.5                    5.2   12006                     1.01
+2026-08-20 121.9673     1.97     203           1.0        5.1   03:00:41  06:56:50       -92.5                    5.2   12006                     1.01
+2026-08-20 122.0893     2.59     290           1.0        3.0   03:06:05  06:58:33       -92.5                    5.2   12006                     1.01
+2026-08-20 122.2114     3.54     385           1.0        4.0   03:01:29  06:53:15       -92.5                    5.2   12006                     1.01
+2026-08-20 122.3335     5.83     604           1.0        4.0   03:00:46  06:56:04       -92.5                    5.3   12006                     1.01
+2026-08-20 122.4556    10.37     964           1.0        9.1   03:02:06  06:59:58       -92.5                    5.3   12006                     1.01
+2026-08-20 122.5776    16.03    1375           1.0        9.1   03:00:06  06:59:58       -92.5                    5.4   12006                     1.01
+2026-08-20 122.6997    23.11    1751           1.0       12.1   03:00:06  06:59:58       -92.5                    5.4   12006                     1.01
+2026-08-20 122.8218    31.03    2078           1.0       27.3   03:00:19  06:59:59       -92.5                    5.5   12006                     1.01
+2026-08-20 122.9438    37.79    2252           1.0       25.3   03:00:15  06:59:59       -92.0                    5.6   12006                     1.01
+2026-08-20 123.0659    43.81    2334           1.0       27.3   03:00:05  06:59:59       -92.0                    5.6   12006                     1.01
+2026-08-20 123.1880    48.75    2429           1.0       57.6   03:00:05  06:59:59       -92.0                    5.7   12006                     1.01
+2026-08-20 123.3100    52.88    2438           2.0       47.5   03:00:05  06:59:59       -92.0                    5.7   12006                     1.01
+2026-08-20 123.4321    57.22    2429           2.0       38.4   03:00:01  06:59:59       -92.0                    5.8   12006                     1.01
+saved results/spectrogram_bdfi/spectrogram_2026-08-11_2026-08-19.png
+saved results/spectrogram_bdfi/spectrogram_2026-08-20_2026-08-20.png
+saved results/spectrogram_bdfi/spectrogram_summary.csv
+jkaur@SpectrumPostProcessingServer:~$ cat ~/dyspan_itu/results/rebin_quick.txt
+tail -n 5 ~/dyspan_itu/logs/rebin_fiesta.txt
+===== 0. BIN SPACING PER FILE
+--- cache_airband_aug
+  Belfast-Computer-Science-Building_2026-08-04            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-05            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-04          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-05          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+--- cache_fiesta_aug
+  Belfast-Computer-Science-Building_2026-08-04            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-05            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-04          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-05          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+--- /home/jkaur/dyspan/cache_all
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-21            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-22            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-23            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-24            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-25            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-26            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-27            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-28            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-29            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-30            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-31            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-09-01            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-09-02            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-21    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-22    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-23    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-24    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-25    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-26    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-28    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-29    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-30    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-31    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-09-01    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-09-02    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-21          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-22          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-23          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-24          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-25          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-26          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-27          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-28          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-29          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-30          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-31          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-09-01          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-09-02          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-21                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-22                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-23                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-24                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-25                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-26                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-27                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-28                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-29                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-30                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-31                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-09-01                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-09-02                               stored  122.07 kHz   native  122.07 kHz
+
+===== 1. FIESTA, SAME-SPACING BASELINE (a): normal days 4-6 and 10-12 Aug only (all 61 kHz), 13-20 Aug dropped
+tail: cannot open '/home/jkaur/dyspan_itu/logs/rebin_fiesta.txt' for reading: No such file or directory
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$ tmux ls
+rebin: 1 windows (created Thu Dec 17 13:42:53 2026)
+spec: 1 windows (created Thu Dec 17 14:04:14 2026)
+jkaur@SpectrumPostProcessingServer:~$ tmux attach -t rebin
+[detached (from session rebin)]
+jkaur@SpectrumPostProcessingServer:~$ tmux attach -t spec
+[detached (from session spec)]
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+
+
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$
+jkaur@SpectrumPostProcessingServer:~$ tmux attach -t rebin
+[detached (from session rebin)]
+jkaur@SpectrumPostProcessingServer:~$ cat ~/dyspan_itu/results/rebin_quick.txt
+===== 0. BIN SPACING PER FILE
+--- cache_airband_aug
+  Belfast-Computer-Science-Building_2026-08-04            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-05            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-04          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-05          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+--- cache_fiesta_aug
+  Belfast-Computer-Science-Building_2026-08-04            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-05            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-04          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-05          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+--- /home/jkaur/dyspan/cache_all
+  Belfast-Computer-Science-Building_2026-08-06            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-07            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-08            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-09            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-10            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-11            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-12            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-13            stored  122.07 kHz   native   61.04 kHz
+  Belfast-Computer-Science-Building_2026-08-14            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-15            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-16            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-17            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-18            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-19            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-20            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-21            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-22            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-23            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-24            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-25            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-26            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-27            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-28            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-29            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-30            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-08-31            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-09-01            stored  122.07 kHz   native  122.07 kHz
+  Belfast-Computer-Science-Building_2026-09-02            stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-06    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-07    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-08    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-10    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-11    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-12    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-13    stored  122.07 kHz   native   61.04 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-14    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-15    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-16    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-17    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-18    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-19    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-20    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-21    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-22    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-23    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-24    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-25    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-26    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-28    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-29    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-30    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-08-31    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-09-01    stored  122.07 kHz   native  122.07 kHz
+  Bristol-Bristol-Digital-Futures-Institute_2026-09-02    stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-06          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-10          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-11          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-12          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-13          stored  122.07 kHz   native   61.04 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-14          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-15          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-16          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-17          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-18          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-19          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-20          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-21          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-22          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-23          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-24          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-25          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-26          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-27          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-28          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-29          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-30          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-08-31          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-09-01          stored  122.07 kHz   native  122.07 kHz
+  Bristol-HH-Wills-Physics-Laboratory_2026-09-02          stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-06                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-07                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-08                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-09                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-10                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-11                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-12                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-13                               stored  122.07 kHz   native   61.04 kHz
+  Bristol-M-Shed_2026-08-14                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-15                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-16                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-17                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-18                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-19                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-20                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-21                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-22                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-23                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-24                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-25                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-26                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-27                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-28                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-29                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-30                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-08-31                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-09-01                               stored  122.07 kHz   native  122.07 kHz
+  Bristol-M-Shed_2026-09-02                               stored  122.07 kHz   native  122.07 kHz
+
+===== 1. FIESTA, SAME-SPACING BASELINE (a): normal days 4-6 and 10-13 Aug only (all 61 kHz), 14-20 Aug dropped
+[spacing] Belfast-Computer-Science-Building airband: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building cell_ul_1800: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building cell_ul_2100: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building cell_ul_2600: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building cell_ul_800: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building cell_ul_900: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building pmr446: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building uhf_pmr: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building vhf_high_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building vhf_high_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building vhf_low_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building vhf_low_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Belfast-Computer-Science-Building wifi24: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute airband: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute cell_ul_1800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute cell_ul_2100: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute cell_ul_2600: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute cell_ul_800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute cell_ul_900: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute pmr446: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute uhf_pmr: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute vhf_high_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute vhf_high_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute vhf_low_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute vhf_low_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-Bristol-Digital-Futures-Institute wifi24: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory airband: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory cell_ul_1800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory cell_ul_2100: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory cell_ul_2600: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory cell_ul_800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory cell_ul_900: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory pmr446: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory uhf_pmr: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory vhf_high_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory vhf_high_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory vhf_low_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory vhf_low_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-HH-Wills-Physics-Laboratory wifi24: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed airband: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed cell_ul_1800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed cell_ul_2100: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed cell_ul_2600: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed cell_ul_800: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed cell_ul_900: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed pmr446: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed uhf_pmr: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed vhf_high_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed vhf_high_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed vhf_low_base: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed vhf_low_mob: kept [122.07] kHz, dropped [] kHz
+[spacing] Bristol-M-Shed wifi24: kept [122.07] kHz, dropped [] kHz
+            node          band         period  event_days  normal_days  event_sweeps  normal_sweeps  fbo_event_pct  fbo_normal_pct  focus_mhz  focus_event_pct  focus_normal_pct
+     Belfast CSB       airband launch windows           3            7         42811          99977          1.774           1.883    122.456            0.000             0.000
+     Belfast CSB       airband    rest of day           3            8        111141         316926          1.705           1.730    122.456            0.000             0.000
+     Belfast CSB  cell_ul_1800 launch windows           3            7         42811          99977          3.207           4.775        NaN              NaN               NaN
+     Belfast CSB  cell_ul_1800    rest of day           3            8        111141         316926          3.034           4.013        NaN              NaN               NaN
+     Belfast CSB  cell_ul_2100 launch windows           3            7         42811          99977          3.640           4.350        NaN              NaN               NaN
+     Belfast CSB  cell_ul_2100    rest of day           3            8        111141         316926          3.908           4.250        NaN              NaN               NaN
+     Belfast CSB  cell_ul_2600 launch windows           3            7         42811          99977          0.510           0.716        NaN              NaN               NaN
+     Belfast CSB  cell_ul_2600    rest of day           3            8        111141         316926          0.469           0.554        NaN              NaN               NaN
+     Belfast CSB   cell_ul_800 launch windows           3            7         42811          99977          3.216           3.215        NaN              NaN               NaN
+     Belfast CSB   cell_ul_800    rest of day           3            8        111141         316926          2.961           3.758        NaN              NaN               NaN
+     Belfast CSB   cell_ul_900 launch windows           3            7         42811          99977         22.228          23.836        NaN              NaN               NaN
+     Belfast CSB   cell_ul_900    rest of day           3            8        111141         316926         20.947          23.742        NaN              NaN               NaN
+     Belfast CSB        pmr446 launch windows           3            7         42811          99977          0.056           0.624        NaN              NaN               NaN
+     Belfast CSB        pmr446    rest of day           3            8        111141         316926          0.043           0.781        NaN              NaN               NaN
+     Belfast CSB       uhf_pmr launch windows           3            7         42811          99977          8.235           8.373        NaN              NaN               NaN
+     Belfast CSB       uhf_pmr    rest of day           3            8        111141         316926          7.884           7.942        NaN              NaN               NaN
+     Belfast CSB vhf_high_base launch windows           3            7         42811          99977          5.001           5.100        NaN              NaN               NaN
+     Belfast CSB vhf_high_base    rest of day           3            8        111141         316926          5.138           5.068        NaN              NaN               NaN
+     Belfast CSB  vhf_high_mob launch windows           3            7         42811          99977          1.869           1.433        NaN              NaN               NaN
+     Belfast CSB  vhf_high_mob    rest of day           3            8        111141         316926          2.052           1.511        NaN              NaN               NaN
+     Belfast CSB  vhf_low_base launch windows           3            7         42811          99977          0.364           0.477        NaN              NaN               NaN
+     Belfast CSB  vhf_low_base    rest of day           3            8        111141         316926          0.434           0.462        NaN              NaN               NaN
+     Belfast CSB   vhf_low_mob launch windows           3            7         42811          99977          0.274           0.228        NaN              NaN               NaN
+     Belfast CSB   vhf_low_mob    rest of day           3            8        111141         316926          0.276           0.220        NaN              NaN               NaN
+     Belfast CSB        wifi24 launch windows           3            7         42811          99977         19.435          19.962        NaN              NaN               NaN
+     Belfast CSB        wifi24    rest of day           3            8        111141         316926         19.503          20.006        NaN              NaN               NaN
+    Bristol BDFI       airband launch windows           2            4         10854           9655          4.813           3.224    122.456            0.424             0.010
+    Bristol BDFI       airband    rest of day           2            6         30102          34895          3.976           3.223    122.456            0.003             0.189
+    Bristol BDFI  cell_ul_1800 launch windows           2            4         10854           9655          0.424           0.818        NaN              NaN               NaN
+    Bristol BDFI  cell_ul_1800    rest of day           2            6         30102          34895          0.443           0.842        NaN              NaN               NaN
+    Bristol BDFI  cell_ul_2100 launch windows           2            4         10854           9655          0.445           0.676        NaN              NaN               NaN
+    Bristol BDFI  cell_ul_2100    rest of day           2            6         30102          34895          0.509           0.509        NaN              NaN               NaN
+    Bristol BDFI  cell_ul_2600 launch windows           2            4         10854           9655          0.589           0.766        NaN              NaN               NaN
+    Bristol BDFI  cell_ul_2600    rest of day           2            6         30102          34895          0.296           0.600        NaN              NaN               NaN
+    Bristol BDFI   cell_ul_800 launch windows           2            4         10854           9655          0.575           0.751        NaN              NaN               NaN
+    Bristol BDFI   cell_ul_800    rest of day           2            6         30102          34895          0.597           0.659        NaN              NaN               NaN
+    Bristol BDFI   cell_ul_900 launch windows           2            4         10854           9655          0.678           0.788        NaN              NaN               NaN
+    Bristol BDFI   cell_ul_900    rest of day           2            6         30102          34895          0.604           0.738        NaN              NaN               NaN
+    Bristol BDFI        pmr446 launch windows           2            4         10854           9655          0.129           0.041        NaN              NaN               NaN
+    Bristol BDFI        pmr446    rest of day           2            6         30102          34895          0.015           0.021        NaN              NaN               NaN
+    Bristol BDFI       uhf_pmr launch windows           2            4         10854           9655          4.157           4.403        NaN              NaN               NaN
+    Bristol BDFI       uhf_pmr    rest of day           2            6         30102          34895          4.099           4.299        NaN              NaN               NaN
+    Bristol BDFI vhf_high_base launch windows           2            4         10854           9655          0.099           0.106        NaN              NaN               NaN
+    Bristol BDFI vhf_high_base    rest of day           2            6         30102          34895          0.213           0.130        NaN              NaN               NaN
+    Bristol BDFI  vhf_high_mob launch windows           2            4         10854           9655          0.004           0.079        NaN              NaN               NaN
+    Bristol BDFI  vhf_high_mob    rest of day           2            6         30102          34895          0.006           0.497        NaN              NaN               NaN
+    Bristol BDFI  vhf_low_base launch windows           2            4         10854           9655          0.029           0.192        NaN              NaN               NaN
+    Bristol BDFI  vhf_low_base    rest of day           2            6         30102          34895          0.062           1.187        NaN              NaN               NaN
+    Bristol BDFI   vhf_low_mob launch windows           2            4         10854           9655         22.064          42.479        NaN              NaN               NaN
+    Bristol BDFI   vhf_low_mob    rest of day           2            6         30102          34895         26.366          39.709        NaN              NaN               NaN
+    Bristol BDFI        wifi24 launch windows           2            4         10854           9655          4.185           5.027        NaN              NaN               NaN
+    Bristol BDFI        wifi24    rest of day           2            6         30102          34895          4.272           5.410        NaN              NaN               NaN
+Bristol HH Wills       airband launch windows           0            7             0          71869            NaN           1.059    122.456              NaN             0.000
+Bristol HH Wills       airband    rest of day           1            8          1233         221969          0.549           0.774    122.456            0.000             0.035
+Bristol HH Wills  cell_ul_1800 launch windows           0            7             0          71869            NaN           0.163        NaN              NaN               NaN
+Bristol HH Wills  cell_ul_1800    rest of day           1            8          1233         221969          0.032           0.195        NaN              NaN               NaN
+Bristol HH Wills  cell_ul_2100 launch windows           0            7             0          71869            NaN           0.616        NaN              NaN               NaN
+Bristol HH Wills  cell_ul_2100    rest of day           1            8          1233         221969          0.061           0.564        NaN              NaN               NaN
+Bristol HH Wills  cell_ul_2600 launch windows           0            7             0          71869            NaN           0.114        NaN              NaN               NaN
+Bristol HH Wills  cell_ul_2600    rest of day           1            8          1233         221969          0.080           0.212        NaN              NaN               NaN
+Bristol HH Wills   cell_ul_800 launch windows           0            7             0          71869            NaN           0.013        NaN              NaN               NaN
+Bristol HH Wills   cell_ul_800    rest of day           1            8          1233         221969          0.012           0.015        NaN              NaN               NaN
+Bristol HH Wills   cell_ul_900 launch windows           0            7             0          71869            NaN          57.187        NaN              NaN               NaN
+Bristol HH Wills   cell_ul_900    rest of day           1            8          1233         221969         57.069          57.153        NaN              NaN               NaN
+Bristol HH Wills        pmr446 launch windows           0            7             0          71869            NaN           1.215        NaN              NaN               NaN
+Bristol HH Wills        pmr446    rest of day           1            8          1233         221969          0.243           1.437        NaN              NaN               NaN
+Bristol HH Wills       uhf_pmr launch windows           0            7             0          71869            NaN          13.478        NaN              NaN               NaN
+Bristol HH Wills       uhf_pmr    rest of day           1            8          1233         221969         12.696          13.424        NaN              NaN               NaN
+Bristol HH Wills vhf_high_base launch windows           0            7             0          71869            NaN           1.931        NaN              NaN               NaN
+Bristol HH Wills vhf_high_base    rest of day           1            8          1233         221969          1.190           2.591        NaN              NaN               NaN
+Bristol HH Wills  vhf_high_mob launch windows           0            7             0          71869            NaN           5.053        NaN              NaN               NaN
+Bristol HH Wills  vhf_high_mob    rest of day           1            8          1233         221969          5.028           5.064        NaN              NaN               NaN
+Bristol HH Wills  vhf_low_base launch windows           0            7             0          71869            NaN           0.003        NaN              NaN               NaN
+Bristol HH Wills  vhf_low_base    rest of day           1            8          1233         221969          0.004           0.008        NaN              NaN               NaN
+Bristol HH Wills   vhf_low_mob launch windows           0            7             0          71869            NaN           1.949        NaN              NaN               NaN
+Bristol HH Wills   vhf_low_mob    rest of day           1            8          1233         221969          9.314           2.250        NaN              NaN               NaN
+Bristol HH Wills        wifi24 launch windows           0            7             0          71869            NaN           2.922        NaN              NaN               NaN
+Bristol HH Wills        wifi24    rest of day           1            8          1233         221969          4.577           2.768        NaN              NaN               NaN
+  Bristol M Shed       airband launch windows           3            5         42942          44815          2.700           3.071    122.456            1.479             0.011
+  Bristol M Shed       airband    rest of day           3            6        111154         129684          2.075           1.830    122.456            0.028             0.047
+  Bristol M Shed  cell_ul_1800 launch windows           3            5         42942          44815          1.222           0.875        NaN              NaN               NaN
+  Bristol M Shed  cell_ul_1800    rest of day           3            6        111154         129684          1.079           0.701        NaN              NaN               NaN
+  Bristol M Shed  cell_ul_2100 launch windows           3            5         42942          44815          1.583           1.574        NaN              NaN               NaN
+  Bristol M Shed  cell_ul_2100    rest of day           3            6        111154         129684          1.636           1.208        NaN              NaN               NaN
+  Bristol M Shed  cell_ul_2600 launch windows           3            5         42942          44815          3.052           2.527        NaN              NaN               NaN
+  Bristol M Shed  cell_ul_2600    rest of day           3            6        111154         129684          2.512           1.265        NaN              NaN               NaN
+  Bristol M Shed   cell_ul_800 launch windows           3            5         42942          44815          0.980           0.859        NaN              NaN               NaN
+  Bristol M Shed   cell_ul_800    rest of day           3            6        111154         129684          0.640           0.582        NaN              NaN               NaN
+  Bristol M Shed   cell_ul_900 launch windows           3            5         42942          44815         54.986          54.928        NaN              NaN               NaN
+  Bristol M Shed   cell_ul_900    rest of day           3            6        111154         129684         54.314          54.624        NaN              NaN               NaN
+  Bristol M Shed        pmr446 launch windows           3            5         42942          44815          2.282           1.641        NaN              NaN               NaN
+  Bristol M Shed        pmr446    rest of day           3            6        111154         129684          1.692           1.907        NaN              NaN               NaN
+  Bristol M Shed       uhf_pmr launch windows           3            5         42942          44815          9.555           9.215        NaN              NaN               NaN
+  Bristol M Shed       uhf_pmr    rest of day           3            6        111154         129684          9.425           8.939        NaN              NaN               NaN
+  Bristol M Shed vhf_high_base launch windows           3            5         42942          44815         22.171          25.344        NaN              NaN               NaN
+  Bristol M Shed vhf_high_base    rest of day           3            6        111154         129684         21.513          24.351        NaN              NaN               NaN
+  Bristol M Shed  vhf_high_mob launch windows           3            5         42942          44815          9.030           9.340        NaN              NaN               NaN
+  Bristol M Shed  vhf_high_mob    rest of day           3            6        111154         129684          8.594           9.557        NaN              NaN               NaN
+  Bristol M Shed  vhf_low_base launch windows           3            5         42942          44815         31.913          28.656        NaN              NaN               NaN
+  Bristol M Shed  vhf_low_base    rest of day           3            6        111154         129684         33.321          28.593        NaN              NaN               NaN
+  Bristol M Shed   vhf_low_mob launch windows           3            5         42942          44815         28.582          36.375        NaN              NaN               NaN
+  Bristol M Shed   vhf_low_mob    rest of day           3            6        111154         129684         30.918          35.219        NaN              NaN               NaN
+  Bristol M Shed        wifi24 launch windows           3            5         42942          44815          6.857           8.060        NaN              NaN               NaN
+  Bristol M Shed        wifi24    rest of day           3            6        111154         129684          7.590          10.598        NaN              NaN               NaN
+
+Saved results/fiesta_61only/fiesta_summary.csv, fiesta_timeline_15min.csv, fig_fiesta_<band>.png
+
+===== 2. BUSINESS RADIO, ORIGINAL CACHE: daily FBO before vs after the change (14 Aug)
+                                  mean            std        count
+period                           after  before  after before after before
+band          node
+uhf_pmr       Belfast CSB        9.299   7.884  0.278  0.098    21      8
+              Bristol BDFI       4.629   4.279  0.367  0.110    20      7
+              Bristol HH Wills  15.253  12.868  0.680  0.503    21      6
+              Bristol M Shed    10.187   9.142  0.515  0.455    21      8
+vhf_high_base Belfast CSB        4.047   5.583  0.523  1.959    21      8
+              Bristol BDFI       0.081   0.138  0.049  0.089    20      7
+              Bristol HH Wills   1.553   1.937  0.370  0.459    21      6
+              Bristol M Shed    35.928  22.108  4.811  3.712    21      8
+
+Saved results/daily_fbo_orig.csv
+===== QUICK DONE
+jkaur@SpectrumPostProcessingServer:~$
